@@ -1,0 +1,73 @@
+#include <stdio.h>
+#include <stdbool.h>
+
+// Fungsi untuk mengecek bilangan genap atau ganjil
+bool isGenap(int n) {
+    return (n % 2 == 0);
+}
+
+// Fungsi untuk mengonversi desimal ke biner dan menampilkan dalam format kelompok 4 bit
+void decimalKeBiner(int n) {
+    int biner[32]; // Array untuk menyimpan digit biner
+    int index = 0;
+    int temp = n;
+    
+    // Handle kasus n = 0
+    if (n == 0) {
+        printf("Biner: 0000");
+        return;
+    }
+    
+    // Konversi desimal ke biner
+    while (n > 0) {
+        biner[index] = n % 2;
+        n = n / 2;
+        index++;
+    }
+    
+    // Tambahkan leading zero agar panjang kelipatan 4
+    int sisa = index % 4;
+    if (sisa != 0) {
+        for (int i = 0; i < 4 - sisa; i++) {
+            biner[index] = 0;
+            index++;
+        }
+    }
+    
+    // Tampilkan hasil biner dalam format kelompok 4 bit
+    printf("Biner: ");
+    for (int i = index - 1; i >= 0; i--) {
+        printf("%d", biner[i]);
+        if (i % 4 == 0 && i != 0) {
+            printf(" "); // Spasi setiap 4 digit
+        }
+    }
+}
+
+int main() {
+    int bilangan;
+    
+    printf("===============================================\n");
+    printf("PROGRAM KONVERSI DESIMAL KE BINER\n");
+    printf("===============================================\n");
+    printf("Masukkan bilangan desimal: ");
+    scanf("%d", &bilangan);
+    
+    // Tampilkan bilangan desimal
+    printf("\nHasil Konversi:\n");
+    printf("Desimal: %d\n", bilangan);
+    
+    // Tentukan genap atau ganjil
+    if (isGenap(bilangan)) {
+        printf("Status: GENAP\n");
+    } else {
+        printf("Status: GANJIL\n");
+    }
+    
+    // Konversi ke biner dengan format kelompok 4 bit
+    decimalKeBiner(bilangan);
+    
+    printf("\n===============================================\n");
+    
+    return 0;
+}
