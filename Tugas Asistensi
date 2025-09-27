@@ -95,9 +95,9 @@ void decimalkebiner4Bit(int angka) {
 int main() {
     int bilangan;
 
-    printf("=================================================\n");
+    printf("================================================\n");
     printf("PROGRAM KONVERSI DESIMAL KE BINER\n");
-    printf("=================================================\n");
+    printf("================================================\n");
     printf("Masukkan bilangan desimal: ");
     scanf("%d", &bilangan);
 
