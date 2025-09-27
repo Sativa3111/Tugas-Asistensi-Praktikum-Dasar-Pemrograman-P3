@@ -1,73 +1,122 @@
 #include <stdio.h>
-#include <stdbool.h>
 
-// Fungsi untuk mengecek bilangan genap atau ganjil
-bool isGenap(int n) {
-    return (n % 2 == 0);
+int GanjilGenap(int angka) {
+    return (angka % 2 == 1);
 }
 
-// Fungsi untuk mengonversi desimal ke biner dan menampilkan dalam format kelompok 4 bit
-void decimalKeBiner(int n) {
-    int biner[32]; // Array untuk menyimpan digit biner
-    int index = 0;
-    int temp = n;
-    
-    // Handle kasus n = 0
-    if (n == 0) {
-        printf("Biner: 0000");
+void decimalkebiner(int angka) {
+    int biner[32];
+    int posisi = 0;
+
+    if (angka == 0) {
+        printf("Biner: 0");
         return;
     }
-    
-    // Konversi desimal ke biner
-    while (n > 0) {
-        biner[index] = n % 2;
-        n = n / 2;
-        index++;
+
+    while (angka > 0) {
+        biner[posisi] = angka % 2;
+        angka = angka / 2;
+        posisi++;
     }
-    
-    // Tambahkan leading zero agar panjang kelipatan 4
-    int sisa = index % 4;
+
+    printf("Biner: ");
+    for (int i = posisi - 1; i >= 0; i--) {
+        printf("%d", biner[i]);
+    }
+}
+
+void decimalkebiner3Bit(int angka) {
+    int biner[32];
+    int posisi = 0;
+    int n = angka;
+
+    if (angka == 0) {
+        printf("Biner 3-bit: 000");
+        return;
+    }
+
+    while (angka > 0) {
+        biner[posisi] = angka % 2;
+        angka = angka / 2;
+        posisi++;
+    }
+
+    int sisa = posisi % 3;
     if (sisa != 0) {
-        for (int i = 0; i < 4 - sisa; i++) {
-            biner[index] = 0;
-            index++;
+        for (int i = 0; i < 3 - sisa; i++) {
+            biner[posisi] = 0;
+            posisi++;
         }
     }
-    
-    // Tampilkan hasil biner dalam format kelompok 4 bit
-    printf("Biner: ");
-    for (int i = index - 1; i >= 0; i--) {
+
+    printf("Biner 3-bit: ");
+    for (int i = posisi - 1; i >= 0; i--) {
+        printf("%d", biner[i]);
+        if (i % 3 == 0 && i != 0) {
+            printf(" ");
+        }
+    }
+}
+
+void decimalkebiner4Bit(int angka) {
+    int biner[32];
+    int posisi = 0;
+    int n = angka;
+
+    if (angka == 0) {
+        printf("Biner 4-bit: 0000");
+        return;
+    }
+
+    // Konversi desimal ke biner
+    while (angka > 0) {
+        biner[posisi] = angka % 2;
+        angka = angka / 2;
+        posisi++;
+    }
+
+    int sisa = posisi % 4;
+    if (sisa != 0) {
+        for (int i = 0; i < 4 - sisa; i++) {
+            biner[posisi] = 0;
+            posisi++;
+        }
+    }
+
+    printf("Biner 4-bit: ");
+    for (int i = posisi - 1; i >= 0; i--) {
         printf("%d", biner[i]);
         if (i % 4 == 0 && i != 0) {
-            printf(" "); // Spasi setiap 4 digit
+            printf(" ");
         }
     }
 }
 
 int main() {
     int bilangan;
-    
-    printf("===============================================\n");
+
+    printf("=================================================\n");
     printf("PROGRAM KONVERSI DESIMAL KE BINER\n");
-    printf("===============================================\n");
+    printf("=================================================\n");
     printf("Masukkan bilangan desimal: ");
     scanf("%d", &bilangan);
-    
-    // Tampilkan bilangan desimal
-    printf("\nHasil Konversi:\n");
-    printf("Desimal: %d\n", bilangan);
-    
-    // Tentukan genap atau ganjil
-    if (isGenap(bilangan)) {
-        printf("Status: GENAP\n");
+
+    printf("\nHasil konversi desimal ke biner:\n");
+    printf("Bilangan desimal: %d\n", bilangan);
+
+    if (GanjilGenap(bilangan)) {
+        printf("Bilangan termasuk Ganjil\n");
     } else {
-        printf("Status: GANJIL\n");
+        printf("Bilangan termasuk Genap\n");
     }
-    
-    // Konversi ke biner dengan format kelompok 4 bit
-    decimalKeBiner(bilangan);
-    
-    printf("\n===============================================\n");
-    
+    printf("\n");
+    decimalkebiner(bilangan);
+    printf("\n");
+    decimalkebiner3Bit(bilangan);
+    printf("\n");
+    decimalkebiner4Bit(bilangan);
+    printf("\n=================================================\n");
+
     return 0;
 }
+
