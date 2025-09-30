@@ -21,13 +21,13 @@ void desimalkebiner(int angka) {
     }
 }
 
-void desimalkebiner4Bit(int angka) {
+void desimalkebiner4bit(int angka) {
     int biner[32];
     int posisi = 0;
     int n = angka;
 
     if (angka == 0) {
-        printf("Biner 4-bit: 000");
+        printf("Biner 4-bit: 0000");
         return;
     }
 
@@ -64,14 +64,14 @@ int main() {
     printf("Bilangan desimal: %d\n", bilangan);
 
     if (bilangan % 2 == 1) {
-        printf("Bilangan termasuk Ganjil\n");
+        printf("Bilangan termasuk ganjil\n");
     } else {
-        printf("Bilangan termasuk Genap\n");
+        printf("Bilangan termasuk genap\n");
     }
     printf("\n");
     desimalkebiner(bilangan);
     printf("\n");
-    desimalkebiner4Bit(bilangan);
+    desimalkebiner4bit(bilangan);
 
     return 0;
 }
