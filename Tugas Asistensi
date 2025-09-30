@@ -1,10 +1,6 @@
 #include <stdio.h>
 
-int GanjilGenap(int angka) {
-    return (angka % 2 == 1);
-}
-
-void decimalkebiner(int angka) {
+void desimalkebiner(int angka) {
     int biner[32];
     int posisi = 0;
 
@@ -25,7 +21,7 @@ void decimalkebiner(int angka) {
     }
 }
 
-void decimalkebiner3Bit(int angka) {
+void desimalkebiner3Bit(int angka) {
     int biner[32];
     int posisi = 0;
     int n = angka;
@@ -58,65 +54,24 @@ void decimalkebiner3Bit(int angka) {
     }
 }
 
-void decimalkebiner4Bit(int angka) {
-    int biner[32];
-    int posisi = 0;
-    int n = angka;
-
-    if (angka == 0) {
-        printf("Biner 4-bit: 0000");
-        return;
-    }
-
-    // Konversi desimal ke biner
-    while (angka > 0) {
-        biner[posisi] = angka % 2;
-        angka = angka / 2;
-        posisi++;
-    }
-
-    int sisa = posisi % 4;
-    if (sisa != 0) {
-        for (int i = 0; i < 4 - sisa; i++) {
-            biner[posisi] = 0;
-            posisi++;
-        }
-    }
-
-    printf("Biner 4-bit: ");
-    for (int i = posisi - 1; i >= 0; i--) {
-        printf("%d", biner[i]);
-        if (i % 4 == 0 && i != 0) {
-            printf(" ");
-        }
-    }
-}
-
 int main() {
     int bilangan;
 
-    printf("================================================\n");
-    printf("PROGRAM KONVERSI DESIMAL KE BINER\n");
-    printf("================================================\n");
     printf("Masukkan bilangan desimal: ");
     scanf("%d", &bilangan);
 
     printf("\nHasil konversi desimal ke biner:\n");
     printf("Bilangan desimal: %d\n", bilangan);
 
-    if (GanjilGenap(bilangan)) {
+    if (bilangan % 2 == 1) {
         printf("Bilangan termasuk Ganjil\n");
     } else {
         printf("Bilangan termasuk Genap\n");
     }
     printf("\n");
-    decimalkebiner(bilangan);
+    desimalkebiner(bilangan);
     printf("\n");
-    decimalkebiner3Bit(bilangan);
-    printf("\n");
-    decimalkebiner4Bit(bilangan);
-    printf("\n=================================================\n");
+    desimalkebiner3Bit(bilangan);
 
     return 0;
 }
-
